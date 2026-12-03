@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모두의 AI 질문 도우미 — 카톡·전화·TV로 바로 묻는 질문 모음 | beingfree79</title>
+  <meta name="description" content="모두의 AI(톡톡박사·에이닷올·이음큐브)에 바로 붙여넣을 상황별 질문을 만들어 주는 무료 도우미입니다. 세금·복지·KTX·증명서 질문 템플릿, 부모님용 인쇄 카드, 데이터 배당 진행 상황을 정리했습니다.">
+  <meta name="google-adsense-account" content="ca-pub-6699986755663014">
+  <link rel="canonical" href="https://beingfree79.com/ai/modu-ai-helper.html">
+  <meta property="og:title" content="모두의 AI 질문 도우미">
+  <meta property="og:description" content="상황만 고르면 모두의 AI에 그대로 붙여넣을 질문을 만들어 드립니다. 부모님용 인쇄 카드 포함.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beingfree79.com/ai/modu-ai-helper.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .tool { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--soft); margin: 16px 0; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+    select, input[type=text] { width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid #c9d3df; border-radius: 8px; background: #fff; color: var(--fg); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+    .chip { border: 1px solid #c9d3df; background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 15px; cursor: pointer; color: var(--fg); }
+    .chip[aria-pressed=true] { background: #2f4a6d; border-color: #2f4a6d; color: #fff; }
+    .q { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+    .q p { margin: 0 0 10px; font-size: 16px; }
+    .q .why { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+    .copy { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+    .copy.done { background: #16a34a; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; line-height: 1.6; }
+    th { background: #2f4a6d; color: #fff; text-align: left; padding: 10px 12px; border: 1px solid #c9d3df; }
+    td { padding: 10px 12px; border: 1px solid #c9d3df; vertical-align: top; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    td:first-child { font-weight: bold; background: #f3f6fa; }
+    .note { border-left: 4px solid #f59e0b; background: #fffbeb; padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+    .card-print { border: 2px solid #2f4a6d; border-radius: 12px; padding: 20px; background: #fff; }
+    .card-print h3 { margin: 0 0 8px; font-size: 22px; }
+    .card-print li { font-size: 19px; margin: 6px 0; }
+    .updated { color: var(--muted); font-size: 14px; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-card, #print-card * { visibility: visible; }
+      #print-card { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">beingfree79</a>
+      <nav>
+        <a href="/#quant">퀀트·재테크</a>
+        <a href="/#ai">AI 활용</a>
+        <a href="/#blogs">블로그</a>
+        <a href="/about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1>모두의 AI 질문 도우미</h1>
+      <p class="updated">기준일 2026-12-03 · 모두의 AI 출시(12월 15일 예정) 후 실제 사용법으로 계속 갱신합니다.</p>
+      <p>모두의 AI는 정부가 SK텔레콤·카카오·KT와 함께 만든 전 국민 무료 AI입니다. 카카오톡(<b>톡톡박사</b>), 전화·문자(<b>에이닷올</b>), 다음·지니TV(<b>이음큐브</b>)로 쓸 수 있습니다. AI는 <b>구체적으로 물을수록</b> 답이 좋아집니다. 아래에서 상황을 고르고 빈칸을 채우면, 그대로 복사해 붙여넣거나 전화로 읽으면 되는 질문을 만들어 드립니다.</p>
+      <p class="updated">입력한 내용은 이 브라우저 안에서만 쓰이고 어디로도 전송되거나 저장되지 않습니다.</p>
+
+      <h2>1. 내 상황에 맞는 질문 만들기</h2>
+      <div class="tool">
+        <div class="row">
+          <div>
+            <label for="region">사는 지역 (시·구)</label>
+            <input type="text" id="region" placeholder="예: 서울 강서구">
+          </div>
+          <div>
+            <label for="age">나이대</label>
+            <select id="age">
+              <option value="">선택 안 함</option>
+              <option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대</option><option>70대 이상</option>
+            </select>
+          </div>
+          <div>
+            <label for="house">가구 형태</label>
+            <select id="house">
+              <option value="">선택 안 함</option>
+              <option>1인 가구</option><option>부부 가구</option><option>자녀가 있는 가구</option><option>부모님을 모시는 가구</option>
+            </select>
+          </div>
+          <div>
+            <label for="channel">쓰는 곳</label>
+            <select id="channel">
+              <option value="kakao">카카오톡 (톡톡박사)</option>
+              <option value="phone">전화·문자 (에이닷올)</option>
+              <option value="tv">다음·TV (이음큐브)</option>
+            </select>
+          </div>
+        </div>
+        <label>궁금한 분야</label>
+        <div class="chips" id="cats" role="group" aria-label="궁금한 분야"></div>
+        <div id="out" aria-live="polite"></div>
+      </div>
+
+      <h2>2. 부모님께 드리는 인쇄 카드</h2>
+      <p>휴대폰 조작이 어려운 부모님은 전화로 쓰는 <b>에이닷올</b>이 편합니다. 아래 카드를 인쇄해 전화기 옆에 붙여 두세요. 전화번호는 출시 날 공식 발표가 나오면 이 페이지에 채워 넣겠습니다.</p>
+      <div class="card-print" id="print-card">
+        <h3>📞 모두의 AI에 전화로 물어보기</h3>
+        <p style="font-size:19px;margin:0 0 10px;">전화번호: <b>출시 후 공개 (12월 15일 예정)</b><br>천천히, 하고 싶은 말을 그대로 말하면 됩니다.</p>
+        <ol id="print-list"></ol>
+        <p style="font-size:16px;margin:10px 0 0;">⚠ 주민등록번호·통장 비밀번호·카드번호는 절대 말하지 마세요.<br>⚠ "데이터 배당 지급", "모두의 AI 가입" 문자 속 링크는 누르지 마세요.</p>
+      </div>
+      <p class="no-print"><button class="copy" type="button" onclick="window.print()">카드 인쇄하기</button></p>
+
+      <h2>3. 질문 잘하는 법 4가지</h2>
+      <ol>
+        <li><b>상황을 먼저 말하기</b>: "서울 강서구에 사는 70대 1인 가구인데"처럼 지역·나이·가구를 앞에 붙이면 엉뚱한 답이 줄어듭니다.</li>
+        <li><b>원하는 결과를 정하기</b>: "신청 방법을 순서대로", "필요한 서류만 목록으로"처럼 답의 모양을 정해 주세요.</li>
+        <li><b>출처를 물어보기</b>: "어느 기관 안내인지 알려 줘"를 붙이면 확인할 곳을 알 수 있습니다. 돈이 걸린 일은 꼭 공식 기관에서 한 번 더 확인하세요.</li>
+        <li><b>개인정보는 넣지 않기</b>: 주민등록번호, 계좌·카드번호, 비밀번호는 어떤 AI에도 입력하지 않습니다.</li>
+      </ol>
+
+      <h2>4. 데이터 배당, 지금 어디까지 왔나</h2>
+      <p>대통령은 12월 1일 국무회의에서 모두의 AI를 쓰며 학습 데이터를 만들어 준 국민에게 경제적 보상을 돌려주는 '데이터 배당'을 검토하자고 제안했습니다. <b>아직 확정된 제도가 아니므로 지금 신청할 곳은 없습니다.</b></p>
+      <table>
+        <thead><tr><th>항목</th><th>지금까지 나온 내용 (2026-12-03)</th></tr></thead>
+        <tbody>
+          <tr><td>검토 중인 방식</td><td>토큰 사용량과 활동 데이터 공유 여부에 따라 현금처럼 쓰는 마일리지 지급(과기정통부 검토), 국민에게 이용 바우처를 주고 기업이 품질로 경쟁하는 방식(대통령 제안)</td></tr>
+          <tr><td>받는 대상</td><td>미정</td></tr>
+          <tr><td>산정 기준</td><td>미정 (사용량, 데이터 공유 동의 여부 등이 거론됨)</td></tr>
+          <tr><td>시기·재원</td><td>미정. 모두의 AI 2027년 예산은 2,500억 원으로 보도됨</td></tr>
+          <tr><td>쟁점</td><td>개인정보·저작권 처리 방식, 의미 없는 반복 사용을 어떻게 걸러낼지</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <b>지금 할 수 있는 준비</b><br>
+        · 출시 후 평소 궁금한 일을 실제로 물어보며 익숙해지기 (배당 기준이 정해지면 그 전 사용분이 인정될지는 아직 모릅니다)<br>
+        · '데이터 공유 동의' 같은 선택 항목이 생기면 무엇이 공유되는지 읽고 정하기<br>
+        · 배당만 노린 의미 없는 반복 질문이나 자동 프로그램 사용은 권하지 않습니다. 정부도 걸러낼 방법을 함께 검토할 가능성이 큽니다.<br>
+        · 배당·가입을 미끼로 한 문자 링크는 누르지 않기
+      </div>
+
+      <h2>더 읽을거리</h2>
+      <ul>
+        <li><a href="https://ai.beingfree79.com/">EverydayGuide: 모두의 AI로 할 수 있는 것 총정리</a></li>
+        <li><a href="https://www.msit.go.kr" target="_blank" rel="noopener">과학기술정보통신부 (공식 발표 확인)</a></li>
+        <li><a href="https://www.letskorail.com" target="_blank" rel="noopener">코레일 (KTX 예매 공식)</a></li>
+        <li><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24 (증명서·민원 공식)</a></li>
+      </ul>
+      <p class="updated">이 페이지는 개인이 만든 안내 도구이며 정부·통신사의 공식 서비스가 아닙니다. 내용은 과기정통부 발표와 언론 보도(2026-12-01~03)를 바탕으로 정리했습니다.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 beingfree79</span>
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // {r}=지역, {a}=나이대, {h}=가구 형태. 빈칸이면 해당 구절을 빼고 자연스럽게 이어 붙인다.
+    var CATS = {
+      "세금·부동산": [
+        ["{who} 집 한 채를 가지고 있어. 올해 종부세 고지서를 받았는데 분납이나 납부유예를 할 수 있는 조건을 순서대로 알려 줘.", "납부기한(12월 15일) 전 확인용"],
+        ["{who} 내년부터 바뀌는 종부세 실거주 공제 14억이 나한테 해당되는지 확인하려면 뭘 봐야 하는지 알려 줘.", "개정 종부세법 확인"],
+        ["{in} 아파트 공시가격을 확인하고 이의신청하는 방법을 단계별로 알려 줘.", "공시가격 열람 시기에"]
+      ],
+      "복지·지원금": [
+        ["{who} 지금 신청할 수 있는 정부·지자체 지원금이나 복지 혜택을 목록으로 알려 줘. 각각 신청 기한과 신청하는 곳도 같이.", "놓친 혜택 찾기"],
+        ["{who} 난방비나 에너지 바우처를 받을 수 있는지 조건을 알려 줘.", "겨울철"],
+        ["{in} 어르신 돌봄이나 병원 동행 서비스를 신청하는 방법을 알려 줘.", "부모님 돌봄"]
+      ],
+      "교통·KTX": [
+        ["이번 주 토요일 오전에 서울역에서 부산 가는 KTX 두 자리 시간표 보여 주고 예매하려면 어떻게 하면 돼?", "출시 때 예매 기능 목표"],
+        ["{who} KTX 경로 할인이나 가족 할인 받을 수 있는 조건을 알려 줘.", "할인 확인"],
+        ["{in} 심야에 운행하는 버스 노선과 막차 시간 확인하는 방법을 알려 줘.", ""]
+      ],
+      "증명서·민원": [
+        ["주민등록등본을 온라인으로 떼려면 어디서 어떤 순서로 하면 돼? 필요한 인증 방법도 알려 줘.", "정부24·PASS 연계 예정"],
+        ["{in} 전입신고를 온라인으로 하는 방법과 기한을 알려 줘.", "이사 후"],
+        ["가족관계증명서와 기본증명서 차이와 각각 어디에 쓰는지 쉽게 설명해 줘.", ""]
+      ],
+      "건강": [
+        ["{who} 올해 받을 수 있는 국가건강검진 항목과 예약 방법을 알려 줘.", "연말 마감 전"],
+        ["{in} 주말이나 밤에 문 여는 병원·약국 찾는 방법을 알려 줘.", ""],
+        ["독감 예방접종 무료 대상인지 확인하는 방법을 알려 줘. {age}", ""]
+      ],
+      "글쓰기·생활": [
+        ["이 문자가 사기 문자인지 확인해 줘: (받은 문자 내용을 붙여넣기, 링크는 누르지 말 것)", "사칭 문자 확인"],
+        ["{who} 연말 감사 인사 문자를 정중하게 3가지로 써 줘.", ""],
+        ["관리사무소에 층간소음 민원을 넣는 공손한 글을 써 줘. 상황: (간단히 적기)", ""]
+      ]
+    };
+    var PRINT = [
+      "\"오늘 우리 동네 날씨 알려 줘\"",
+      "\"내가 받을 수 있는 복지 혜택 알려 줘. 나는 ○○구에 사는 ○○세야\"",
+      "\"서울에서 부산 가는 기차 시간 알려 줘\"",
+      "\"이 약 같이 먹어도 되는지 알려 줘: ○○약, ○○약\"",
+      "\"방금 받은 문자가 사기인지 봐 줘\""
+    ];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var current = "복지·지원금";
+
+    function fill(t) {
+      var r = $("region").value.trim(), a = $("age").value, h = $("house").value;
+      var parts = [];
+      if (r) parts.push(r + "에 사는");
+      if (a) parts.push(a);
+      if (h) parts.push(h);
+      var who = parts.length ? "나는 " + parts.join(" ") + "야." : "";
+      var inR = r ? r + "에서" : "우리 동네에서";
+      return t.replace("{who}", who).replace("{in}", inR).replace("{age}", a ? "나는 " + a + "야." : "")
+              .replace(/\s+/g, " ").trim();
+    }
+
+    function tip() {
+      var c = $("channel").value;
+      if (c === "phone") return "전화로 물을 때는 질문을 천천히 읽어 주세요. 문자로 보내도 됩니다.";
+      if (c === "tv") return "TV에서는 리모컨 음성 검색 버튼을 누르고 말하는 방식이 될 가능성이 큽니다. 출시 후 확인해 고치겠습니다.";
+      return "카카오톡 모두의 AI 채널 대화창에 그대로 붙여넣으세요.";
+    }
+
+    function render() {
+      var out = $("out");
+      out.innerHTML = "";
+      var p = document.createElement("p");
+      p.className = "updated";
+      p.textContent = tip();
+      out.appendChild(p);
+      CATS[current].forEach(function (item) {
+        var text = fill(item[0]);
+        var box = document.createElement("div");
+        box.className = "q";
+        var q = document.createElement("p");
+        q.textContent = text;
+        box.appendChild(q);
+        if (item[1]) {
+          var w = document.createElement("p");
+          w.className = "why";
+          w.textContent = item[1];
+          box.appendChild(w);
+        }
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "copy";
+        b.textContent = "복사";
+        b.onclick = function () {
+          var done = function () { b.textContent = "복사됨"; b.classList.add("done"); setTimeout(function () { b.textContent = "복사"; b.classList.remove("done"); }, 1500); };
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+          else { fallback(text); done(); }
+        };
+        box.appendChild(b);
+        out.appendChild(box);
+      });
+    }
+
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    var cats = $("cats");
+    Object.keys(CATS).forEach(function (name) {
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.textContent = name;
+      c.setAttribute("aria-pressed", name === current ? "true" : "false");
+      c.onclick = function () {
+        current = name;
+        Array.prototype.forEach.call(cats.children, function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        render();
+      };
+      cats.appendChild(c);
+    });
+    ["region", "age", "house", "channel"].forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+
+    var pl = $("print-list");
+    PRINT.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; pl.appendChild(li); });
+    render();
+  })();
+  </script>
+</body>
+</html>
